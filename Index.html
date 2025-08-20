@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台南甜點與文創路線圖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        #map {
+            width: 100%;
+            height: 600px;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .info-window {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .marker-label {
+            background-color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-size: 0.875rem;
+            font-weight: bold;
+            transform: translate(-50%, -100%);
+            white-space: nowrap;
+        }
+        @media (max-width: 768px) {
+            #map {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="bg-white rounded-2xl shadow-xl p-4 sm:p-6 lg:p-8">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-center text-orange-500">台南甜點與文創路線圖</h1>
+        <p class="text-sm sm:text-base text-gray-600 text-center mb-6">
+            這份地圖為您規劃了一條從又又美FOTO書舖出發，串聯周邊甜點與文創小店的最佳路線。
+        </p>
+        <div id="map" class="mb-6"></div>
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold text-gray-800 border-b pb-2">店家分類</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <ul class="space-y-2">
+                    <h3 class="text-xl font-medium text-orange-600">
+                        <span class="inline-block w-4 h-4 rounded-full bg-yellow-500 mr-2"></span>甜點美食
+                    </h3>
+                    <li class="p-2 bg-yellow-100 rounded-lg">阿美嬤紅茶奶</li>
+                    <li class="p-2 bg-yellow-100 rounded-lg">Born Donut</li>
+                    <li class="p-2 bg-yellow-100 rounded-lg">A little荷蘭小鬆餅</li>
+                    <li class="p-2 bg-yellow-100 rounded-lg">Bula冷奶油咖椰吐司</li>
+                    <li class="p-2 bg-yellow-100 rounded-lg">一農手工甜不辣</li>
+                    <li class="p-2 bg-yellow-100 rounded-lg">永樂市場二樓 (包含美食)</li>
+                </ul>
+                <ul class="space-y-2">
+                    <h3 class="text-xl font-medium text-blue-600">
+                        <span class="inline-block w-4 h-4 rounded-full bg-blue-500 mr-2"></span>文創小店
+                    </h3>
+                    <li class="p-2 bg-blue-100 rounded-lg">又又美FOTO書舖</li>
+                    <li class="p-2 bg-blue-100 rounded-lg">衝擊商店</li>
+                    <li class="p-2 bg-blue-100 rounded-lg">Ryme.apt</li>
+                    <li class="p-2 bg-blue-100 rounded-lg">情懷合作社</li>
+                    <li class="p-2 bg-blue-100 rounded-lg">夢鄉</li>
+                    <li class="p-2 bg-blue-100 rounded-lg">kkoba apartment</li>
+                    <li class="p-2 bg-blue-100 rounded-lg">PARIPARI</li>
+                </ul>
+            </div>
+            <p class="text-xs text-gray-400 mt-4">註：公爵馬卡龍和百寶奶奶冰火菠蘿油位置較遠，未納入此路線。</p>
+        </div>
+    </div>
+
+    <script>
+        // Google Maps API script, DO NOT EDIT THIS LINE
+        const apiKey = ""; // API key is handled by the system
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=initMap`;
+        script.async = true;
+        document.head.appendChild(script);
+
+        // Map initialization function
+        window.initMap = function() {
+            const centerTainan = { lat: 22.994, lng: 120.203 };
+
+            const map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 16,
+                center: centerTainan,
+                mapId: 'DEMO_MAP_ID'
+            });
+
+            const locations = [
+                { name: '又又美FOTO書舖', lat: 22.9890, lng: 120.2031, type: 'creative' },
+                { name: '阿美嬤紅茶奶', lat: 22.9904, lng: 120.2052, type: 'sweet' },
+                { name: 'Born Donut', lat: 22.9947, lng: 120.1983, type: 'sweet' },
+                { name: 'A little荷蘭小鬆餅', lat: 22.9950, lng: 120.1985, type: 'sweet' },
+                { name: 'Bula冷奶油咖椰吐司', lat: 22.9954, lng: 120.1988, type: 'sweet' },
+                { name: '一農手工甜不辣', lat: 22.9947, lng: 120.1983, type: 'sweet' },
+                { name: '衝擊商店', lat: 22.9922, lng: 120.2091, type: 'creative' },
+                { name: 'Ryme.apt', lat: 22.9935, lng: 120.2031, type: 'creative' },
+                { name: '情懷合作社', lat: 22.9868, lng: 120.2045, type: 'creative' },
+                { name: '夢鄉', lat: 22.9934, lng: 120.2023, type: 'creative' },
+                { name: 'kkoba apartment', lat: 22.9877, lng: 120.2001, type: 'creative' },
+                { name: 'PARIPARI', lat: 22.9945, lng: 120.2035, type: 'creative' },
+                { name: '永樂市場二樓', lat: 22.9953, lng: 120.1993, type: 'creative' }
+            ];
+
+            const iconSweet = 'http://maps.google.com/mapfiles/ms/icons/yellow-dot.png';
+            const iconCreative = 'http://maps.google.com/mapfiles/ms/icons/blue-dot.png';
+
+            locations.forEach(location => {
+                const marker = new google.maps.Marker({
+                    position: { lat: location.lat, lng: location.lng },
+                    map: map,
+                    title: location.name,
+                    icon: location.type === 'sweet' ? iconSweet : iconCreative
+                });
+
+                const infoWindow = new google.maps.InfoWindow({
+                    content: `<div class="info-window">${location.name}</div>`
+                });
+
+                marker.addListener('click', () => {
+                    infoWindow.open(map, marker);
+                });
+            });
+        };
+    </script>
+</body>
+</html>
+
